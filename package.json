@@ -9,7 +9,7 @@
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "samples": "node scripts/make-samples.ts"
+    "samples": "node scripts/make-samples.ts && python3 scripts/scan-samples.py"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
