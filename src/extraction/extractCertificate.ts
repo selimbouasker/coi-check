@@ -38,5 +38,17 @@ export async function extractCertificate(pdf: Uint8Array): Promise<Certificate> 
   if (response.stop_reason !== "end_turn" || !response.parsed_output) {
     throw new UnreadableCertificateError(`No usable answer: ${response.stop_reason}`);
   }
+  if (!hasPolicy(response.parsed_output)) {
+    throw new UnreadableCertificateError("No insurance policy in the document");
+  }
   return response.parsed_output;
+}
+
+function hasPolicy(certificate: Certificate): boolean {
+  return Boolean(
+    certificate.generalLiability ??
+      certificate.autoLiability ??
+      certificate.umbrella ??
+      certificate.workersCompensation,
+  );
 }
