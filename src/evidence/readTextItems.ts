@@ -1,13 +1,17 @@
 import type { PDFPageProxy } from "pdfjs-dist";
 import type { TextItem } from "./locateQuote";
 
+/** Share of the text height that sits below the baseline, as in the tail of a "g". */
+const DESCENDER = 0.2;
+
 /** Reads the text of a page with its position, including text typed into form fields. */
 export async function readTextItems(page: PDFPageProxy): Promise<TextItem[]> {
   const [content, annotations] = await Promise.all([page.getTextContent(), page.getAnnotations()]);
 
   const printed = content.items.flatMap((item) => {
     if (!("str" in item) || !item.str.trim()) return [];
-    const [left, bottom] = [item.transform[4], item.transform[5]];
+    const [left, baseline] = [item.transform[4], item.transform[5]];
+    const bottom = baseline - item.height * DESCENDER;
     return [toTextItem(page, item.str, [left, bottom, left + item.width, bottom + item.height])];
   });
   const typed = annotations.flatMap((annotation) =>

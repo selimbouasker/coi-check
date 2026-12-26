@@ -1,15 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { extractCertificate, UnreadableCertificateError } from "@/extraction/extractCertificate";
-import { InvalidUploadError, readUpload } from "@/extraction/readUpload";
+import { InvalidUploadError, readPageImages } from "@/extraction/readPageImages";
 
 export const maxDuration = 60;
 
-/** Receives a PDF, returns the certificate read by the AI. This app does not store the file. */
+/** Receives page images, returns the certificate read by the AI. Nothing is stored. */
 export async function POST(request: Request): Promise<Response> {
   try {
     const form = await request.formData();
-    const pdf = await readUpload(form.get("file"));
-    return Response.json(await extractCertificate(pdf));
+    const pages = await readPageImages(form.getAll("page"));
+    return Response.json(await extractCertificate(pages));
   } catch (error) {
     return errorResponse(error);
   }
@@ -24,7 +24,7 @@ function errorResponse(error: unknown): Response {
   }
   console.error("Extraction failed", error);
   if (error instanceof UnreadableCertificateError) {
-    return Response.json({ error: "We could not read this document. Try another copy." }, { status: 422 });
+    return Response.json({ error: "We found no insurance policy in this document. Is it a certificate of insurance?" }, { status: 422 });
   }
   return Response.json({ error: "The reading service is unavailable. Try again shortly." }, { status: 502 });
 }

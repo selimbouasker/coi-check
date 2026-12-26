@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "COI Check",
+  title: "coicheck",
   description: "Check a subcontractor's certificate of insurance against your requirements.",
 };
 
