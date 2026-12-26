@@ -4,6 +4,9 @@ import { z } from "zod";
 const evidenceSchema = z.object({
   page: z.number().int().describe("Page number, starting at 1"),
   quote: z.string().describe("Text copied exactly from one line of the document"),
+  area: z
+    .object({ left: z.number().int(), top: z.number().int(), right: z.number().int(), bottom: z.number().int() })
+    .describe("Where the quote is printed, in pixels of the page image, origin at the top left"),
 });
 
 const amountSchema = evidenceSchema.extend({

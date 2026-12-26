@@ -1,19 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
-import {
-  DocumentTooLongError,
-  extractCertificate,
-  UnreadableCertificateError,
-} from "@/extraction/extractCertificate";
-import { InvalidUploadError, readUpload } from "@/extraction/readUpload";
+import { extractCertificate, UnreadableCertificateError } from "@/extraction/extractCertificate";
+import { InvalidUploadError, readPageImages } from "@/extraction/readPageImages";
 
 export const maxDuration = 60;
 
-/** Receives a PDF, returns the certificate read by the AI. This app does not store the file. */
+/** Receives page images, returns the certificate read by the AI. Nothing is stored. */
 export async function POST(request: Request): Promise<Response> {
   try {
     const form = await request.formData();
-    const pdf = await readUpload(form.get("file"));
-    return Response.json(await extractCertificate(pdf));
+    const pages = await readPageImages(form.getAll("page"));
+    return Response.json(await extractCertificate(pages));
   } catch (error) {
     return errorResponse(error);
   }
@@ -22,13 +18,6 @@ export async function POST(request: Request): Promise<Response> {
 function errorResponse(error: unknown): Response {
   if (error instanceof InvalidUploadError) {
     return Response.json({ error: error.message }, { status: 400 });
-  }
-  if (error instanceof DocumentTooLongError) {
-    return Response.json({ error: "This PDF is too long. Keep only the certificate pages." }, { status: 400 });
-  }
-  if (error instanceof Anthropic.BadRequestError) {
-    console.error("Document refused by the API", error.message);
-    return Response.json({ error: "This PDF cannot be opened. It may be damaged or password protected." }, { status: 400 });
   }
   if (error instanceof Anthropic.RateLimitError) {
     return Response.json({ error: "Too many checks right now. Try again in a minute." }, { status: 429 });

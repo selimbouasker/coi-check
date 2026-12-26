@@ -4,7 +4,7 @@ import { checkCertificate } from "./checkCertificate";
 import { DEFAULT_REQUIREMENTS, type Requirements } from "./requirements";
 
 const TODAY = "2026-12-28";
-const evidence = { page: 1, quote: "quote" };
+const evidence = { page: 1, quote: "quote", area: { left: 0, top: 0, right: 1, bottom: 1 } };
 const period = { ...evidence, effectiveDate: "2026-07-01", expirationDate: "2027-07-01" };
 
 const compliant: Certificate = {

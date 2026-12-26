@@ -16,4 +16,8 @@ Quotes
 - A quote stays on one printed line and includes enough text to appear only once on the page.
 - For an amount, quote its label and the amount. If the same label and amount appear for another policy, quote the policy number through the amount instead, reading across the line.
 - For policy dates, quote the policy number, the effective date and the expiration date.
-- For additional insured and waiver, quote the start of the sentence in the description. If there is none, quote the policy type through the policy number, reading across the line.`;
+- For additional insured and waiver, quote the start of the sentence in the description. If there is none, quote the policy type through the policy number, reading across the line.
+
+Areas
+- Give the tight rectangle around the quoted text, in pixels of that page image.
+- A scan can be tilted. Follow the text where it is really printed.`;
