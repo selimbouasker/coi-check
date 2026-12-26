@@ -1,5 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { extractCertificate, UnreadableCertificateError } from "@/extraction/extractCertificate";
+import {
+  DocumentTooLongError,
+  extractCertificate,
+  UnreadableCertificateError,
+} from "@/extraction/extractCertificate";
 import { InvalidUploadError, readUpload } from "@/extraction/readUpload";
 
 export const maxDuration = 60;
@@ -18,6 +22,13 @@ export async function POST(request: Request): Promise<Response> {
 function errorResponse(error: unknown): Response {
   if (error instanceof InvalidUploadError) {
     return Response.json({ error: error.message }, { status: 400 });
+  }
+  if (error instanceof DocumentTooLongError) {
+    return Response.json({ error: "This PDF is too long. Keep only the certificate pages." }, { status: 400 });
+  }
+  if (error instanceof Anthropic.BadRequestError) {
+    console.error("Document refused by the API", error.message);
+    return Response.json({ error: "This PDF cannot be opened. It may be damaged or password protected." }, { status: 400 });
   }
   if (error instanceof Anthropic.RateLimitError) {
     return Response.json({ error: "Too many checks right now. Try again in a minute." }, { status: 429 });
