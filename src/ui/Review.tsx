@@ -5,8 +5,10 @@ import { locateEvidence } from "@/evidence/locateEvidence";
 import type { Box } from "@/evidence/locateQuote";
 import type { PdfPage } from "@/evidence/openPdf";
 import { type Check, checkCertificate } from "@/rules/checkCertificate";
+import type { Draft } from "@/playground/draft";
 import type { Requirements } from "@/rules/requirements";
 import { CheckList } from "./CheckList";
+import { ComparisonTable } from "./ComparisonTable";
 import { DocumentViewer } from "./DocumentViewer";
 import { EmailDraft } from "./EmailDraft";
 import { ReadingProgress } from "./ReadingProgress";
@@ -20,12 +22,14 @@ type Props = {
   pages: PdfPage[];
   /** Null while the AI is still reading. */
   certificate: Certificate | null;
+  /** Set when the visitor made this certificate. */
+  draft: Draft | null;
   requirements: Requirements;
   onRequirementsChange: (requirements: Requirements) => void;
   onReset: () => void;
 };
 
-export function Review({ pages, certificate, requirements, onRequirementsChange, onReset }: Props) {
+export function Review({ pages, certificate, draft, requirements, onRequirementsChange, onReset }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const checks = useMemo(
     () => (certificate ? locateChecks(checkCertificate(certificate, requirements, today()), pages) : []),
@@ -43,6 +47,7 @@ export function Review({ pages, certificate, requirements, onRequirementsChange,
         </button>
         {certificate ? (
           <>
+            {draft && <ComparisonTable draft={draft} certificate={certificate} />}
             <Verdict insuredName={certificate.insuredName} checks={checks} />
             <CheckList checks={checks} pages={pages} selectedId={selectedId} onSelect={setSelectedId} />
             <EmailDraft email={draftEmail(certificate, checks)} />

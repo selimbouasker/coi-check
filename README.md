@@ -6,7 +6,7 @@ Unofficial prototype. All sample companies are fictional.
 
 ## What it does
 
-1. You drop a certificate, or pick a fictional sample.
+1. You drop a certificate, pick a fictional sample, or make your own and try to fool the AI.
 2. Claude reads it.
 3. The app compares it with your requirements: limits, dates, additional insured, waiver of subrogation.
 4. Each result shows the original print it comes from.
@@ -26,6 +26,7 @@ PDF -> page images -> Claude -> certificate data -> rules -> results -> email
 | `src/rules` | Compares the certificate with the requirements |
 | `src/evidence` | Browser: opens the PDF and finds where a quote is printed |
 | `src/email` | Writes the email |
+| `src/playground` | Prints made-up certificates, ages them, and compares them with what the AI read |
 | `src/ui` | React components |
 
 Start with `src/rules/checkCertificate.ts`, then `src/extraction/extractCertificate.ts`.
@@ -46,8 +47,15 @@ only fill in a fixed schema.
 
 **Nothing is stored.** There is no database. The server never opens the PDF, and refuses more than 6 pages or 4 MB.
 
+## Accuracy
+
+`pnpm measure` prints 50 random certificates, has the AI read them, and scores the result. Some are scans or faxes,
+some hide false limits in white text, some give orders to the AI. Latest run: 499 of 500 values correct. The mistake
+was on a fax, where $500,000 was read as $600,000. Details in [MEASURE.md](MEASURE.md).
+
 ## Limits
 
+- The accuracy above is on our own layout. Real certificates vary more.
 - On a scan, highlights are placed by the AI and can be slightly off.
 - An umbrella policy does not make up for a low General Liability limit.
 - Additional insured and waiver of subrogation are checked for General Liability only.
@@ -62,5 +70,4 @@ pnpm dev
 pnpm test
 ```
 
-`pnpm samples` draws the sample PDFs again, then turns two of them into a stamped scan and a fax. It needs Python with
-Pillow, and Poppler.
+`pnpm samples` draws the sample PDFs again. `pnpm measure` makes 50 paid AI calls.

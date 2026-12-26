@@ -7,9 +7,9 @@ const SAMPLES = [
   { name: "Plumber", detail: "Old fax", file: "expired" },
 ];
 
-type Props = { error?: string; onPick: (file: Blob) => void };
+type Props = { error?: string; onPick: (file: Blob) => void; onBuild: () => void };
 
-export function FilePicker({ error, onPick }: Props) {
+export function FilePicker({ error, onPick, onBuild }: Props) {
   const [isDraggedOver, setIsDraggedOver] = useState(false);
 
   function handleDrop(event: DragEvent) {
@@ -70,6 +70,16 @@ export function FilePicker({ error, onPick }: Props) {
           </li>
         ))}
       </ul>
+
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-line p-5">
+        <div>
+          <h2 className="font-medium">Think you can fool it?</h2>
+          <p className="text-sm text-muted">Make your own certificate, hide text in it, turn it into a fax.</p>
+        </div>
+        <button type="button" onClick={onBuild} className="cursor-pointer bg-ink px-5 py-2.5 font-medium text-white">
+          Try to break it
+        </button>
+      </div>
     </div>
   );
 }
