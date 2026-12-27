@@ -18,9 +18,9 @@ test("a visitor gets 10 checks a day", async () => {
   expect(await read(1, "a", count, TOMORROW)).toBeNull();
 });
 
-test("everyone together gets 50 checks a day, and a blocked visitor does not use them", async () => {
+test("everyone together gets 20 checks a day, and a blocked visitor does not use them", async () => {
   const count = memoryCounter();
   await read(1000, "a", count);
-  for (const visitor of ["b", "c", "d", "e"]) expect(await read(10, visitor, count)).toBeNull();
+  expect(await read(10, "b", count)).toBeNull();
   expect(await read(1, "late", count)).toContain("limit for today");
 });

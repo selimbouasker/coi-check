@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { type Count, memoryCounter, redisCounter } from "./counter";
 
 export const READINGS_PER_VISITOR = 10;
-export const READINGS_PER_DAY = 50;
+export const READINGS_PER_DAY = 20;
 
 /** Says why this certificate cannot be read, or null when it can. */
 export async function refuseReading(visitor: string, now: Date, count: Count): Promise<string | null> {

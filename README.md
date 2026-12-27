@@ -61,7 +61,7 @@ was on a fax, where $500,000 was read as $600,000. Details in [MEASURE.md](MEASU
 - An umbrella policy does not make up for a low General Liability limit.
 - Additional insured and waiver of subrogation are checked for General Liability only.
 - A certificate is not proof of coverage. Only the policy is.
-- 10 checks per visitor per day, 50 in total.
+- 10 checks per visitor per day, 20 in total.
 
 ## Run it
 
