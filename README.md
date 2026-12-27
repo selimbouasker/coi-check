@@ -30,6 +30,7 @@ dates still good, is our company named? It is slow, and a missed line can be exp
 | General Liability | Insurance for damage or injuries caused to others |
 | Workers' Compensation | Insurance for employees who get hurt at work |
 | Additional insured | Your company is also covered by the subcontractor's insurance |
+| Umbrella policy | Extra insurance that pays when the main one has reached its limit |
 | Waiver of subrogation | Their insurer gives up the right to claim money from you |
 
 ## How it works
@@ -98,7 +99,7 @@ pnpm measure           # measures the accuracy, with 50 paid AI calls
 ## Limits
 
 - On a scan, the AI places the highlights, so they can be slightly off.
-- An umbrella policy does not make up for a low General Liability limit.
+- The umbrella policy is checked alone. Its amount is not added to General Liability, so a subcontractor who is covered by both together can be flagged by mistake.
 - Additional insured and waiver of subrogation are checked for General Liability only.
 - A certificate is not proof of coverage. Only the policy is.
 - Up to 6 pages or 4 MB. 10 checks per visitor per day, 20 in total.
@@ -107,4 +108,4 @@ pnpm measure           # measures the accuracy, with 50 paid AI calls
 
 - **Test on real certificates.** Measure the accuracy on 50 real documents, with the names hidden.
 - **Warn before the end date.** Save each certificate's dates and prepare an email 30 days before a policy expires.
-- **Count the umbrella policy.** Add its amount when the General Liability limit is too low.
+- **Count the umbrella policy.** Add its amount when the General Liability limit is too low, if the contract allows it and the policy is active.
