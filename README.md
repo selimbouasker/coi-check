@@ -27,6 +27,7 @@ PDF -> page images -> Claude -> certificate data -> rules -> results -> email
 | `src/evidence` | Browser: opens the PDF and finds where a quote is printed |
 | `src/email` | Writes the email |
 | `src/playground` | Prints made-up certificates, ages them, and compares them with what the AI read |
+| `src/usage` | Limits the number of checks |
 | `src/ui` | React components |
 
 Start with `src/rules/checkCertificate.ts`, then `src/extraction/extractCertificate.ts`.
@@ -45,7 +46,7 @@ no text to search, so the highlight uses the area Claude points to.
 AI. The browser turns pages into images first, so Claude sees what a person sees. Claude also has no tools and can
 only fill in a fixed schema.
 
-**Nothing is stored.** There is no database. The server never opens the PDF, and refuses more than 6 pages or 4 MB.
+**No document is stored.** The only database counts the checks of the day. The server never opens the PDF, and refuses more than 6 pages or 4 MB.
 
 ## Accuracy
 
@@ -60,6 +61,7 @@ was on a fax, where $500,000 was read as $600,000. Details in [MEASURE.md](MEASU
 - An umbrella policy does not make up for a low General Liability limit.
 - Additional insured and waiver of subrogation are checked for General Liability only.
 - A certificate is not proof of coverage. Only the policy is.
+- 10 checks per visitor per day, 50 in total.
 
 ## Run it
 
