@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@redis/client": "6.4.0",
     "geist": "^1.10.0",
     "next": "^16.5.3",
     "pdf-lib": "^1.17.1",
