@@ -102,3 +102,9 @@ pnpm measure           # measures the accuracy, with 50 paid AI calls
 - Additional insured and waiver of subrogation are checked for General Liability only.
 - A certificate is not proof of coverage. Only the policy is.
 - Up to 6 pages or 4 MB. 10 checks per visitor per day, 20 in total.
+
+## Next steps
+
+- **Test on real certificates.** Measure the accuracy on 50 real documents, with the names hidden.
+- **Warn before the end date.** Save each certificate's dates and prepare an email 30 days before a policy expires.
+- **Count the umbrella policy.** Add its amount when the General Liability limit is too low.
